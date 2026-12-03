@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Traffic Lens</title>
+  <link rel="stylesheet" href="/style.css">
+  <script defer src="/app.js"></script>
+</head>
+<body>
+  <header class="masthead">
+    <div class="brand"><span class="mark" aria-hidden="true"></span><span>Traffic Lens</span></div>
+    <div class="connection"><span id="live" class="live" role="status">Connecting</span><button type="button" id="setup">Connect device</button></div>
+  </header>
+  <main>
+    <section class="workspace" aria-labelledby="heading">
+      <div class="section-head">
+        <div><h1 id="heading">Network</h1><p id="endpoints" class="muted">Local traffic inspector</p></div>
+        <button type="button" id="clear" class="quiet" disabled>Clear traffic</button>
+      </div>
+      <div class="toolbar">
+        <div id="filters" class="filters" aria-label="Protocol filters">
+          <button type="button" data-kind="all" aria-pressed="true">All</button>
+          <button type="button" data-kind="http" aria-pressed="false">HTTP</button>
+          <button type="button" data-kind="websocket" aria-pressed="false">WebSocket</button>
+          <button type="button" data-kind="socket" aria-pressed="false">Sockets</button>
+        </div>
+        <label class="search"><span class="search-icon" aria-hidden="true"></span><span class="sr-only">Filter traffic</span><input id="query" type="search" placeholder="Filter URL, host, or method" autocomplete="off"></label>
+      </div>
+      <div id="split" class="split">
+        <div class="flow-list">
+          <table>
+            <thead><tr><th scope="col">Request / connection</th><th scope="col">Status</th><th scope="col">Transfer</th><th scope="col">Time</th></tr></thead>
+            <tbody id="rows"></tbody>
+          </table>
+          <div class="empty" id="empty">
+            <span class="pulse" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span>
+            <h2 id="empty-title">Waiting for traffic</h2>
+            <p id="empty-copy">Connect your device, then open an app to start capturing.</p>
+            <button type="button" id="empty-connect">Connection setup</button>
+          </div>
+        </div>
+        <aside id="inspector" hidden aria-labelledby="detail-title">
+          <div class="detail-head">
+            <div class="detail-heading"><span id="detail-kind" class="kind"></span><h2 id="detail-title"></h2></div>
+            <button type="button" id="close" class="quiet" aria-label="Close details">×</button>
+          </div>
+          <div class="detail-tabs" id="tabs" aria-label="Connection details">
+            <button type="button" data-tab="headers" aria-pressed="true">Headers</button>
+            <button type="button" data-tab="request" aria-pressed="false">Request</button>
+            <button type="button" data-tab="response" aria-pressed="false">Response</button>
+            <button type="button" data-tab="messages" aria-pressed="false">Messages</button>
+          </div>
+          <div id="detail"></div>
+        </aside>
+      </div>
+      <footer><span id="count">0 connections</span><span id="total">0 B sent · 0 B received</span></footer>
+    </section>
+  </main>
+  <dialog id="connection-setup" aria-labelledby="setup-title">
+    <div class="dialog-head"><h2 id="setup-title">Connect a device</h2><button type="button" id="done" class="quiet" aria-label="Close setup">×</button></div>
+    <p id="setup-mode" class="muted"></p>
+    <dl id="settings"></dl>
+    <h3>Android companion</h3>
+    <p>Enter the proxy host and ports in Traffic Lens on Android. Tap Start capture and approve the Android VPN prompt.</p>
+    <h3>Wi-Fi proxy</h3>
+    <p>On Android or iPhone, set the Wi-Fi network’s HTTP proxy to Manual and use the HTTP host and port above.</p>
+    <h3>HTTPS inspection</h3>
+    <p>With the proxy connected, open <code id="cert-url">http://traffic-lens.test/ca.cer</code> on the phone and install the debug CA. Your test app must trust the CA.</p>
+    <button id="download" type="button" disabled>Download debug CA</button>
+    <p id="setup-error" class="error" role="status" hidden></p>
+  </dialog>
+</body>
+</html>

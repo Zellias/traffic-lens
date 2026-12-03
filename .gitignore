@@ -1,0 +1,4 @@
+/target/
+/.traffic-lens/
+/android/build/
+.DS_Store
